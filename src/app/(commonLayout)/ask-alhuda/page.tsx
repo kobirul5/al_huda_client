@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -343,17 +344,15 @@ export default function AskAlHudaPage() {
 
   // 3. AUTHORIZED / MODERN AI CHAT WORKSPACE (ChatGPT / Claude / Perplexity Style)
   return (
-    <div className="h-[calc(100vh-65px)] bg-background flex flex-row relative overflow-hidden">
+    <div className="h-[calc(100dvh-65px)] bg-background flex flex-row relative overflow-hidden">
       
       {/* Background Grids & Ambient Glow */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,oklch(58%_0.14_150_/_0.02)_1px,transparent_1px),linear-gradient(to_bottom,oklch(58%_0.14_150_/_0.02)_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none -z-10" />
-      <div className="absolute top-10 left-1/3 w-[500px] h-[500px] bg-primary/[0.04] rounded-full blur-[160px] pointer-events-none -z-10" />
 
       {/* LEFT SIDEBAR: New Chat, Focus Mode, Language & History */}
       <aside 
         className={cn(
-          "bg-card/75 md:bg-card/50 border-r border-border backdrop-blur-xl flex flex-col transition-all duration-300 z-20 h-full",
-          "fixed md:static inset-y-0 left-0 w-80 shadow-2xl md:shadow-none",
+          "bg-card border-r border-border flex flex-col transition-all duration-300 z-20 h-full",
+          "fixed md:static inset-y-0 left-0 w-[min(19rem,88vw)] shadow-xl md:shadow-none",
           isSidebarOpen ? "translate-x-0" : "-translate-x-full md:w-0 md:border-r-0 md:opacity-0 md:overflow-hidden"
         )}
       >
@@ -384,7 +383,7 @@ export default function AskAlHudaPage() {
         <div className="p-4 pb-2">
           <Button
             onClick={handleReset}
-            className="w-full rounded-2xl h-11 font-bold justify-start gap-2.5 bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20 shadow-xs transition-all"
+            className="w-full rounded-xl h-10 font-semibold justify-start gap-2.5"
           >
             <Plus className="w-4 h-4" />
             <span>{language === "en" ? "New Chat" : "নতুন আলোচনা"}</span>
@@ -414,8 +413,8 @@ export default function AskAlHudaPage() {
                     className={cn(
                       "flex items-center gap-2.5 w-full px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left border",
                       isActive
-                        ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                        : "bg-muted/20 border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        ? "bg-primary/10 text-primary border-primary/20"
+                        : "bg-transparent border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/60"
                     )}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -530,10 +529,10 @@ export default function AskAlHudaPage() {
       )}
 
       {/* MAIN CHAT CANVAS */}
-      <main className="flex-1 flex flex-col h-full overflow-hidden relative">
+      <main className="flex-1 min-w-0 flex flex-col h-full overflow-hidden relative">
         
         {/* Top Chat Bar */}
-        <header className="h-14 border-b border-border/60 px-4 flex items-center justify-between bg-card/40 backdrop-blur-md shrink-0 z-10">
+        <header className="min-h-14 border-b border-border px-4 md:px-6 flex items-center justify-between bg-background shrink-0 z-10">
           <div className="flex items-center gap-3">
             {!isSidebarOpen && (
               <Button 
@@ -548,24 +547,11 @@ export default function AskAlHudaPage() {
             )}
 
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <h1 className="text-sm font-extrabold text-foreground">Al-Huda AI</h1>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                {category === "general" ? "General Guidance" : category === "quran" ? "Quran Focus" : "Hadith Focus"}
-              </span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setLanguage(language === "en" ? "bn" : "en")}
-              className="text-xs font-bold text-muted-foreground hover:text-primary px-2.5 py-1 rounded-lg border border-border/60 hover:border-primary/30 transition-all flex items-center gap-1.5"
-              title="Toggle response language"
-            >
-              <Languages className="w-3.5 h-3.5" />
-              <span>{language === "en" ? "English" : "বাংলা"}</span>
-            </button>
-
             <Button
               variant="ghost"
               size="sm"
@@ -579,12 +565,12 @@ export default function AskAlHudaPage() {
         </header>
 
         {/* Scrollable Conversation Stream */}
-        <div className="flex-1 overflow-y-auto px-4 py-6 scroll-smooth green-scrollbar">
-          <div className="max-w-3xl mx-auto w-full space-y-6 pb-6">
+        <div className="flex-1 overflow-y-auto px-4 md:px-8 py-6 scroll-smooth green-scrollbar">
+          <div className="max-w-2xl mx-auto w-full space-y-6 pb-6">
             
             {/* 1. EMPTY / WELCOME SCREEN (ChatGPT / Claude Style) */}
             {!result && !isLoading && !error && (
-              <div className="py-12 flex flex-col items-center text-center animate-in fade-in duration-500">
+              <div className="pt-10 md:pt-16 pb-6 flex flex-col items-center text-center animate-in fade-in duration-500">
                 
                 {/* Logo & Aura */}
                 <div className="relative mb-6">
@@ -615,7 +601,7 @@ export default function AskAlHudaPage() {
                           setPrompt(itemPrompt);
                           handleAsk(undefined, itemPrompt);
                         }}
-                        className="p-4 rounded-2xl border border-border/70 hover:border-primary/40 bg-card/60 hover:bg-primary/[0.03] text-left transition-all duration-200 group flex items-start justify-between gap-3 shadow-xs hover:shadow-md"
+                        className="p-4 rounded-xl border border-border bg-card hover:border-primary/40 text-left transition-colors group flex items-start justify-between gap-3"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
@@ -880,7 +866,7 @@ export default function AskAlHudaPage() {
                                   "text-xs italic leading-relaxed text-foreground/90 font-light mb-3 pl-3 border-l-2",
                                   isQuran ? "border-emerald-500/40" : "border-amber-500/40"
                                 )}>
-                                  "{ref.text}"
+                                  {ref.text}
                                 </p>
                               </div>
 
@@ -913,7 +899,7 @@ export default function AskAlHudaPage() {
             
             <form 
               onSubmit={handleAsk}
-              className="relative rounded-3xl border border-border/80 bg-card shadow-lg p-2.5 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/20 transition-all"
+              className="relative rounded-2xl border border-border bg-card shadow-sm p-2.5 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-primary/10 transition-all"
             >
               <Textarea
                 ref={textareaRef}
